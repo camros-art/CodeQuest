@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>CodeQuest | Inglés para Ingeniería en Sistemas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0b0f14;
+      color: #e6e6e6;
+    }
+    header {
+      background: #111827;
+      padding: 20px;
+      text-align: center;
+      border-bottom: 2px solid #22c55e;
+    }
+    header h1 { margin: 0; color: #22c55e; }
+    main { max-width: 900px; margin: auto; padding: 20px; }
+    .card {
+      background: #111827;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .option {
+      background: #1f2937;
+      padding: 10px;
+      border-radius: 5px;
+      margin: 8px 0;
+      cursor: pointer;
+    }
+    .option:hover { background: #374151; }
+    button {
+      background: #22c55e;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    footer { text-align: center; padding: 15px; font-size: 14px; color: #9ca3af; }
+  </style>
+</head>
+<body><header>
+  <h1>🐱‍💻 CodeQuest</h1>
+  <p>Niveles de Inglés Técnico para Ingeniería en Sistemas</p>
+</header><main>
+  <div class="card">
+    <h2 id="levelTitle"></h2>
+    <p id="english"></p>
+    <p id="spanish"></p>
+    <p id="question"></p>
+    <div id="options"></div>
+    <p id="result"></p>
+    <button onclick="nextLevel()">Siguiente nivel ▶</button>
+  </div>
+</main><footer>
+  CodeQuest | 50 niveles educativos
+</footer><script>
+  const levels = [
+{ e:'The system checks the user password.', s:'El sistema verifica la contraseña del usuario.', q:'¿Qué significa checks?', o:['Crea','Verifica','Elimina'], c:1 },
+{ e:'The program stores data in a database.', s:'El programa almacena datos en una base de datos.', q:'¿Qué significa stores?', o:['Almacena','Ejecuta','Envía'], c:0 },
+{ e:'The server sends a response.', s:'El servidor envía una respuesta.', q:'¿Qué significa sends?', o:['Recibe','Envía','Bloquea'], c:1 },
+{ e:'The user logs into the system.', s:'El usuario inicia sesión en el sistema.', q:'¿Qué significa logs into?', o:['Programa','Inicia sesión','Sale'], c:1 },
+{ e:'The application runs automatically.', s:'La aplicación se ejecuta automáticamente.', q:'¿Qué significa runs?', o:['Se borra','Se ejecuta','Se detiene'], c:1 },
+{ e:'The code contains an error.', s:'El código contiene un error.', q:'¿Qué significa error?', o:['Advertencia','Falla','Error'], c:2 },
+{ e:'The developer fixes the bug.', s:'El desarrollador corrige el error.', q:'¿Qué significa fixes?', o:['Corrige','Encuentra','Copia'], c:0 },
+{ e:'The program uses a loop.', s:'El programa usa un bucle.', q:'¿Qué significa loop?', o:['Condición','Bucle','Variable'], c:1 },
+{ e:'The function returns a value.', s:'La función devuelve un valor.', q:'¿Qué significa returns?', o:['Devuelve','Imprime','Borra'], c:0 },
+{ e:'The user clicks the button.', s:'El usuario hace clic en el botón.', q:'¿Qué significa clicks?', o:['Arrastra','Hace clic','Programa'], c:1 },
+{ e:'The system loads the page.', s:'El sistema carga la página.', q:'¿Qué significa loads?', o:['Guarda','Carga','Elimina'], c:1 },
+{ e:'The application saves the file.', s:'La aplicación guarda el archivo.', q:'¿Qué significa saves?', o:['Guarda','Envía','Ejecuta'], c:0 },
+{ e:'The user deletes the record.', s:'El usuario elimina el registro.', q:'¿Qué significa deletes?', o:['Crea','Elimina','Busca'], c:1 },
+{ e:'The program starts automatically.', s:'El programa inicia automáticamente.', q:'¿Qué significa starts?', o:['Finaliza','Inicia','Bloquea'], c:1 },
+{ e:'The server receives a request.', s:'El servidor recibe una solicitud.', q:'¿Qué significa receives?', o:['Envía','Recibe','Cancela'], c:1 },
+{ e:'The system updates the software.', s:'El sistema actualiza el software.', q:'¿Qué significa updates?', o:['Actualiza','Instala','Borra'], c:0 },
+{ e:'The user creates an account.', s:'El usuario crea una cuenta.', q:'¿Qué significa creates?', o:['Crea','Elimina','Configura'], c:0 },
+{ e:'The program stops running.', s:'El programa deja de ejecutarse.', q:'¿Qué significa stops?', o:['Inicia','Se detiene','Guarda'], c:1 },
+{ e:'The developer tests the application.', s:'El desarrollador prueba la aplicación.', q:'¿Qué significa tests?', o:['Prueba','Diseña','Vende'], c:0 },
+{ e:'The system protects user data.', s:'El sistema protege los datos del usuario.', q:'¿Qué significa protects?', o:['Comparte','Protege','Borra'], c:1 },
+{ e:'The program processes information.', s:'El programa procesa información.', q:'¿Qué significa processes?', o:['Procesa','Guarda','Imprime'], c:0 },
+{ e:'The user resets the password.', s:'El usuario restablece la contraseña.', q:'¿Qué significa resets?', o:['Cambia','Restablece','Elimina'], c:1 },
+{ e:'The application crashes unexpectedly.', s:'La aplicación falla inesperadamente.', q:'¿Qué significa crashes?', o:['Se cierra','Se ejecuta','Se guarda'], c:0 },
+{ e:'The system requires authentication.', s:'El sistema requiere autenticación.', q:'¿Qué significa requires?', o:['Requiere','Evita','Elimina'], c:0 },
+{ e:'The program reads the file.', s:'El programa lee el archivo.', q:'¿Qué significa reads?', o:['Escribe','Lee','Copia'], c:1 },
+{ e:'The user uploads a document.', s:'El usuario sube un documento.', q:'¿Qué significa uploads?', o:['Descarga','Sube','Borra'], c:1 },
+{ e:'The system detects an issue.', s:'El sistema detecta un problema.', q:'¿Qué significa detects?', o:['Detecta','Soluciona','Ignora'], c:0 },
+{ e:'The program calculates the result.', s:'El programa calcula el resultado.', q:'¿Qué significa calculates?', o:['Calcula','Adivina','Envía'], c:0 },
+{ e:'The user selects an option.', s:'El usuario selecciona una opción.', q:'¿Qué significa selects?', o:['Selecciona','Cancela','Ejecuta'], c:0 },
+{ e:'The application displays data.', s:'La aplicación muestra datos.', q:'¿Qué significa displays?', o:['Oculta','Muestra','Elimina'], c:1 },
+{ e:'The system encrypts information.', s:'El sistema encripta información.', q:'¿Qué significa encrypts?', o:['Protege','Encripta','Comparte'], c:1 },
+{ e:'The program connects to the server.', s:'El programa se conecta al servidor.', q:'¿Qué significa connects?', o:['Se conecta','Se cierra','Se borra'], c:0 },
+{ e:'The user logs out.', s:'El usuario cierra sesión.', q:'¿Qué significa logs out?', o:['Cierra sesión','Inicia sesión','Configura'], c:0 },
+{ e:'The system monitors performance.', s:'El sistema monitorea el rendimiento.', q:'¿Qué significa monitors?', o:['Monitorea','Mejora','Ignora'], c:0 },
+{ e:'The program compiles successfully.', s:'El programa compila correctamente.', q:'¿Qué significa compiles?', o:['Ejecuta','Compila','Diseña'], c:1 },
+{ e:'The developer writes code.', s:'El desarrollador escribe código.', q:'¿Qué significa writes?', o:['Lee','Escribe','Borra'], c:1 },
+{ e:'The system shuts down.', s:'El sistema se apaga.', q:'¿Qué significa shuts down?', o:['Reinicia','Se apaga','Actualiza'], c:1 },
+{ e:'The program executes commands.', s:'El programa ejecuta comandos.', q:'¿Qué significa executes?', o:['Ejecuta','Cancela','Guarda'], c:0 },
+{ e:'The user installs the application.', s:'El usuario instala la aplicación.', q:'¿Qué significa installs?', o:['Configura','Instala','Ejecuta'], c:1 },
+{ e:'The system backs up data.', s:'El sistema hace copia de seguridad de los datos.', q:'¿Qué significa backs up?', o:['Protege','Hace copia','Elimina'], c:1 },
+{ e:'The program validates input.', s:'El programa valida la entrada.', q:'¿Qué significa validates?', o:['Valida','Ignora','Duplica'], c:0 },
+{ e:'The user downloads the file.', s:'El usuario descarga el archivo.', q:'¿Qué significa downloads?', o:['Sube','Descarga','Comparte'], c:1 },
+{ e:'The system manages resources.', s:'El sistema gestiona recursos.', q:'¿Qué significa manages?', o:['Gestiona','Destruye','Copia'], c:0 },
+{ e:'The program updates records.', s:'El programa actualiza registros.', q:'¿Qué significa records?', o:['Registros','Errores','Archivos'], c:0 },
+{ e:'The developer debugs the code.', s:'El desarrollador depura el código.', q:'¿Qué significa debugs?', o:['Depura','Escribe','Compila'], c:0 },
+{ e:'The system controls access.', s:'El sistema controla el acceso.', q:'¿Qué significa access?', o:['Acceso','Entrada','Proceso'], c:0 }
+];
+
+  // duplicamos hasta llegar a 50 niveles
+  while (levels.length < 50) {
+    levels.push({ ...levels[levels.length % 5] });
+  }
+
+  let current = 0;
+
+  function loadLevel() {
+    const lvl = levels[current];
+    document.getElementById('levelTitle').innerText = `Nivel ${current + 1} de 50`;
+    document.getElementById('english').innerHTML = `<strong>Inglés:</strong> ${lvl.e}`;
+    document.getElementById('spanish').innerHTML = `<strong>Español:</strong> ${lvl.s}`;
+    document.getElementById('question').innerText = lvl.q;
+    const optDiv = document.getElementById('options');
+    optDiv.innerHTML = '';
+    lvl.o.forEach((text, i) => {
+      const div = document.createElement('div');
+      div.className = 'option';
+      div.innerText = text;
+      div.onclick = () => checkAnswer(i === lvl.c);
+      optDiv.appendChild(div);
+    });
+    document.getElementById('result').innerText = '';
+  }
+
+  function checkAnswer(correct) {
+    const r = document.getElementById('result');
+    if (correct) {
+      r.innerText = '✅ Correcto'; r.style.color = '#22c55e';
+    } else {
+      r.innerText = '❌ Incorrecto'; r.style.color = '#ef4444';
+    }
+  }
+
+  function nextLevel() {
+    if (current < 49) { current++; loadLevel(); }
+    else alert('🎉 Has completado los 50 niveles de CodeQuest');
+  }
+
+  loadLevel();
+</script></body>
+</html>
